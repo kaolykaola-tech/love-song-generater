@@ -1,0 +1,152 @@
+<html>
+<head>
+  <title>Random Love Song</title>
+  <style>
+
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: white;
+      color: black;
+      padding: 40px;
+    }
+
+
+    button {
+      padding: 20px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 20px;
+      background-color: red;
+      border-color:black;
+      border-radius: 20px;
+      color: white;
+    }
+
+    button:hover {
+      background-color: lightgrey;
+    }
+  </style>
+</head>
+<body>
+
+    <img src="모찌냥.gif"
+    alt="happy valentine"
+    height="200">
+
+  <h1>❤️ Random Love Song Generator ❤️</h1>
+
+  <button onclick="playRandomLove()">Click for your Love Song</button>
+
+  <div id="player" style="margin-top: 30px;"></div>
+
+  <script>
+    const loveSongs = [
+      "5mtTAScDytxMMqZj14NmlN",
+      "3W4U7TEgILGpq0EmquurtH",
+      "3CeCwYWvdfXbZLXFhBrbnf",
+      "5pMPNxZz50iup8cXchRHxm",
+      "3vkCueOmm7xQDoJ17W1Pm3",
+      "5Y4SP0kl07iQnrrANoqt1R",
+      "50x1Ic8CaXkYNvjmxe3WXy",
+      "5XeFesFbtLpXzIVDNQP22n",
+      "1vfezMIyCr4XUdYRaKIKi3",
+      "1MaQMMOR80DNUWVBM7L9fz",
+      "1bjeWoagtHmUKputLVyDxQ",
+      "0xaFw2zDYf1rIJWl2dXiSF",
+      "2LlOeW5rVcvl3QcPNPcDus",
+      "4s76r7AbquJcTccqJiqdVu",
+      "0KFuXEdOp5QfIfxHR6TJSm",
+      "7ipqVwkp2MhZv0Ojzqy1NV",
+      "5pvlSx0s2w3nKuyfrFnYBZ",
+      "37R0bQOQj5a7DOqh1TGzvB",
+      "7vFoFDWqTX0mHzLfrF1Cfy",
+      "59dLtGBS26x7kc0rHbaPrq",
+      "2plbrEY59IikOBgBGLjaoe",
+      "0TK2YIli7K1leLovkQiNik",
+      "1T0M20DDUOc4LPShhXzIF2",
+      "2KhrPRV0V1FS2l4eQMJUWt",
+      "6dBUzqjtbnIa1TwYbyw5CM",
+      "0TZejo18HlJ86OrWNsXKnw",
+      "6lnqe1urLVOV4tn0YgmnIw",
+      "42qNWdLKCI41S4uzfamhFM",
+      "5dt0PVoQ5xq5mvrJ1Bp3ou",
+      "3QaPy1KgI7nu9FJEQUgn6h",
+      "3nqqDo8CcCLke3ZoTgiOKf",
+      "06KyNuuMOX1ROXRhj787tj",
+      "0ug5NqcwcFR2xrfTkc7k8e",
+      "1qrpoAMXodY6895hGKoUpA",
+      "7qiZfU4dY1lWllzX7mPBI3",
+      "5O2P9iiztwhomNh8xkR9lJ",
+      "0tgVpDi06FyKpA1z0VMD4v",
+      "2afCBiru10AFckfOa49wIa",
+      "3AJwUDP919kvQ9QcozQPxg",
+      "0FTmksd2dxiE5e3rWyJXs6",
+      "50kpGaPAhYJ3sGmk6vplg0",
+      "0Ryd8975WihbObpp5cPW1t",
+      "2eAvDnpXP5W0cVtiI0PUxV",
+      "4HBZA5flZLE435QTztThqH",
+      "3e9HZxeyfWwjeyPAMmWSSQ",
+      "45J4avUb9Ni0bnETYaYFVJ",
+      "3hEfpBHxgieRLz4t3kLNEg",
+      "190jyVPHYjAqEaOGmMzdyk",
+      "5cF0dROlMOK5uNZtivgu50",
+      "3QGsuHI8jO1Rx4JWLUh9jd",
+      "3GCdLUSnKSMJhs4Tj6CV3s",
+      "1bTvs5OoHMvzlbjToMAeRr",
+      "7sc4sYDeJsPKFpbhFw7Edx",
+      "10tYM2fcP1CEuiraQl6Oel",
+      "3qhlB30KknSejmIvZZLjOD",
+      "1oAwsWBovWRIp7qLMGPIet",
+      "2262bWmqomIaJXwCRHr13j",
+      "1Y3LN4zO1Edc2EluIoSPJN",
+      "0Cy7wt6IlRfBPHXXjmZbcP",
+      "5yJaXWIErrrsjQ3J0eR5aK",
+      "0HHKHjqqmS0Nmxi0BtTPa8",
+      "1dB1YM1ifhIPPPep2YKqbX",
+      "4t9R5rbtovdvya28uMODDz",
+      "0rtqPdAsVOHChEZK1gXSKC",
+      "4rKDruNQMIYeeIlQ61w1Jn",
+      "6oHQcUqLwsihr0BFZ15rkB",
+      "6floJjY2WF2SmhO7RrPiMg",
+      "6DH13QYXK7lKkYHSU88N48",
+      "3xqWiKFFYF9Pv7H1nNoZFd",
+      "78rt8ZPIUyf04rObvx2tlC",
+      "4iZ4pt7kvcaH6Yo8UoZ4s2",
+      "5TTGoX70AFrTvuEtqHK37S",
+      "1jXfVzMk8cSbvAXMML4Y4f",
+      "7BqBn9nzAq8spo5e7cZ0dJ",
+      "0aPZbnkMoWJaJ5CNVLCj8S",
+      "04S1pkp1VaIqjg8zZqknR5",
+      "6qL5UWxRSQYml9O99ozoLv",
+      "47isJpIIO8m7BJEhiFhnaf",
+      "0ClPIeT6MSgfSgQ9ZrJbAq",
+      "0tgVpDi06FyKpA1z0VMD4v",
+      "3NLnwwAQbbFKcEcV8hDItk",
+      "3UGIZ8qcrMTwzLbx6Kttqt",
+      "2GBgiuXwY1KzJMA0gSAr9J",
+      "5Mk1tgVrSuoWWwPVFNS0jB",
+      "1g7pFO1WtclKCuIQiS8sNM",
+      "1K6oXSGIexEyNnv2cS6vKr",
+      "4Fv6wNYUixnYkj3Dgfrls8",
+      "46kspZSY3aKmwQe7O77fCC",
+
+    ];
+
+    function playRandomLove() {
+      const randomIndex = Math.floor(Math.random() * loveSongs.length);
+      const randomTrack = loveSongs[randomIndex];
+
+      document.getElementById("player").innerHTML =
+        `<iframe style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/${randomTrack}"
+        width="800"
+        height="380"
+        frameBorder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>`;
+    }
+  </script>
+
+</body>
+</html>
